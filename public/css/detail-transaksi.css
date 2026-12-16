@@ -1,0 +1,263 @@
+/* ==========================================================================
+   Detail Transaksi — design tokens (diambil dari Figma mini_bank)
+   ========================================================================== */
+:root {
+  --color-title: #333333;
+  --color-success: #11abb3;
+  --color-muted: #888888;
+  --color-heading: #222222;
+  --color-label: #555555;
+  --color-card-bg: #fafbfc;
+  --color-card-border: #2e2e2e;
+  --color-divider: #e2e8f0;
+
+  --font-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-base);
+  color: var(--color-heading);
+}
+
+/* ==========================================================================
+   Layout
+   ========================================================================== */
+.body-bg {
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px 0;
+}
+
+.transaction-container {
+  width: 400px;
+  max-width: 100%;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+.header {
+  display: flex;
+  justify-content: center;
+  padding: 0 20px;
+}
+
+.header__title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-title);
+}
+
+/* ==========================================================================
+   Status section
+   ========================================================================== */
+.status-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 47px 20px 0;
+}
+
+.status-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.status-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.status-label {
+  margin: 12px 0 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #000000;
+}
+
+.status-date {
+  margin: 4px 0 0;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
+.status-amount {
+  margin: 9px 0 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-heading);
+}
+
+
+/* ==========================================================================
+   Cards (detail & summary)
+   ========================================================================== */
+.detail-card,
+.summary-card {
+  background-color: var(--color-card-bg);
+  border: 2px solid var(--color-card-border);
+  border-radius: 12px;
+  padding: 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.detail-card {
+  margin-top: 86px;
+}
+
+.summary-card {
+  margin-top: 32px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.row--muted {
+  color: var(--color-label);
+}
+
+.row__label {
+  margin: 0;
+  font-weight: 400;
+  color: var(--color-label);
+}
+
+.row__label--lg {
+  font-size: 15px;
+}
+
+.row__value {
+  margin: 0;
+  font-weight: 700;
+  color: var(--color-heading);
+  text-align: right;
+}
+
+.row__value-muted {
+  margin: 0;
+  font-weight: 400;
+  color: var(--color-label);
+  text-align: right;
+}
+
+.row__value-accent {
+  margin: 0;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--color-success);
+  text-align: right;
+}
+
+.divider {
+  height: 1px;
+  background-color: var(--color-divider);
+  width: 100%;
+}
+
+/* ==========================================================================
+   Action button
+   ========================================================================== */
+.action-buttons-container {
+  margin-top: 34px;
+  justify-content: space-between;
+  display: flex;
+  align-items: center;
+}
+
+.btn-primary {
+  width: 150px;
+  height: 46px;
+  background-color: var(--color-success);
+  border: none;
+  border-radius: 8px;
+  color: var(--color-card-bg);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.btn-primary:hover {
+  background-color: #0f859c;
+}
+
+.btn-primary:active {
+  background-color: #0f859c;
+}
+
+
+/* ==========================================================================
+   Responsif
+   ========================================================================== */
+@media (max-width: 420px) {
+  .body-bg {
+    padding: 0;
+  }
+
+  .transaction-container {
+    width: 100%;
+    min-height: 100vh;
+  }
+}
+
+/* Sembunyikan tombol saat mode cetak */
+@media print {
+  @page {
+    size: 58mm auto;
+    margin: 0;
+  }
+
+  html, body {
+    width: 58mm;
+    margin: 0;
+    padding: 0;
+  }
+
+  .body-bg {
+    width: 58mm;
+    margin: 0;
+    padding: 0;
+    background: none;
+  }
+
+  .transaction-container {
+    width: 100%;
+    box-shadow: none;
+    margin: 0;
+    padding: 8px;
+  }
+
+  .action-buttons-container {
+    display: none;
+  }
+}
