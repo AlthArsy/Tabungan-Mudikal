@@ -2,8 +2,7 @@
 
 @section('title', 'Input Siswa')
 
-{{-- <link rel="stylesheet" href="/css/insiswa.css">
-    <link rel="stylesheet" href="/css/utama.css"> --}}
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/input.css">
@@ -57,7 +56,6 @@
             </form>
                     </div>
     </div>
-    <script src="/js/form-utils.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="/js/data.js"></script>
 @endsection

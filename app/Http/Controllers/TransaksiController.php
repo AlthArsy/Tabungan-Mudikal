@@ -122,7 +122,8 @@ class TransaksiController extends Controller
             ->where('kode_transaksi', $kode_transaksi)
             ->firstOrFail();
         Gate::forUser($this->Sl())->authorize('view', $transaksi);
-        return view('riwayat.print_riwayat', compact('transaksi', 'admin', 'petugas'));
+        $struk = $this->dataStruk($transaksi);
+        return view('riwayat.print_riwayat', compact('transaksi', 'admin', 'petugas', 'struk'));
     }
 
     public function edit($id_transaksi)
@@ -190,12 +191,17 @@ class TransaksiController extends Controller
     public function printData($kode_transaksi)
     {
         $transaksi = Transaksi::with('rekening.siswa')
-            ->where('kode_trasaksi', $kode_transaksi)
+            ->where('kode_transaksi', $kode_transaksi)
             ->firstOrFail();
 
         Gate::forUser($this->Sl())->authorize('view', $transaksi);
 
-        return response()->json([
+        return response()->json($this->dataStruk($transaksi));
+    }
+
+    private function dataStruk(Transaksi $transaksi): array
+    {
+        return [
             'instansi'  => config('app.name'),
             'kode'      => $transaksi->kode_transaksi,
             'tanggal'   => $transaksi->created_at->format('d-m-Y'),
@@ -204,6 +210,6 @@ class TransaksiController extends Controller
             'jenis'     => ucfirst($transaksi->jenis_transaksi),
             'nominal'   => (int) $transaksi->nominal,
             'saldo'     => (int) $transaksi->rekening->saldo,
-        ]);
+        ];
     }
 }

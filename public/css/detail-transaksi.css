@@ -1,263 +1,63 @@
-/* ==========================================================================
-   Detail Transaksi — design tokens (diambil dari Figma mini_bank)
-   ========================================================================== */
-:root {
-  --color-title: #333333;
-  --color-success: #11abb3;
-  --color-muted: #888888;
-  --color-heading: #222222;
-  --color-label: #555555;
-  --color-card-bg: #fafbfc;
-  --color-card-border: #2e2e2e;
-  --color-divider: #e2e8f0;
+:root { --teal: #0f859c; --teal-dark: #0b6b7d; --ink: #222; --label: #555; --line: #e2e8f0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: 'Inter', 'Segoe UI', sans-serif; color: var(--ink); background: #e6e6e6; }
+.app { display: flex; min-height: 100vh; }
 
-  --font-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+.sidebar { width: 280px; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 24px; padding: 24px 20px; background: #fff;
+  box-shadow: 4px 0 12px rgba(71, 71, 71, .18); }
+.sidebar h1 { margin: 0; font-size: 19px; }
+.sidebar h2 { margin: 0; font-size: 14px; }
+.group { display: flex; flex-direction: column; gap: 10px; }
+.group--bawah { margin-top: auto; }
+
+.status { display: flex; gap: 8px; margin: 0; font-size: 13px; line-height: 1.45; color: var(--label); }
+.status::before { content: ''; flex-shrink: 0; width: 10px; height: 10px; margin-top: 4px; border-radius: 50%; background: #b1b1b1; }
+.status.is-on::before { background: #16a34a; }
+
+.btn { display: flex; align-items: center; width: 100%; min-height: 46px; padding: 0 14px;
+  border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: var(--ink);
+  font: 600 14px 'Inter', 'Segoe UI', sans-serif; text-decoration: none; cursor: pointer; }
+.btn:hover:not(:disabled) { border-color: var(--teal); background: #eef9fa; }
+.btn:disabled { color: #8a8a8a; background: #f4f4f4; cursor: not-allowed; }
+.btn--tengah, .btn--primary { justify-content: center; }
+.btn--primary, .btn--primary:hover:not(:disabled) { background: var(--teal); border-color: var(--teal); color: #fff; }
+.btn--primary:hover:not(:disabled) { background: var(--teal-dark); }
+.btn:focus-visible { outline: 3px solid rgba(17, 171, 179, .45); outline-offset: 2px; }
+
+.content { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; align-items: flex-start; gap: 32px; padding: 32px; }
+.detail { width: 380px; max-width: 100%; padding: 28px 24px; background: #fff; border-radius: 12px; }
+.detail__atas { text-align: center; }
+.detail__atas p { margin: 4px 0 0; }
+.cek { width: 52px; height: 52px; margin: 0 auto 8px; border-radius: 50%; background: var(--teal); color: #fff; font-size: 28px; line-height: 52px; }
+.detail__label { font-weight: 600; }
+.detail__jumlah { font-size: 30px; font-weight: 700; }
+.detail__tanggal { font-size: 13px; color: #777; }
+dl { margin: 24px 0 0; font-size: 14px; }
+dl div { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); }
+dt { color: var(--label); }
+dd { margin: 0; font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+.saldo dd { color: var(--teal); font-size: 16px; }
+
+/* Lebar struk = jumlah karakter; padding ada di luar, jadi teks tidak lewat garis */
+.paper { max-width: 100%; overflow-x: auto; padding: 24px 20px; background: #fff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .12); font: 13px/1.5 'DejaVu Sans Mono', Consolas, monospace; }
+#struk div { white-space: pre; }
+#struk .tengah { text-align: center; }
+#struk .tebal { font-weight: 700; }
+
+@media (max-width: 760px) {
+  .app { flex-direction: column; }
+  .sidebar { order: 2; position: static; width: 100%; height: auto; }
+  .content { padding: 16px; }
 }
 
-* {
-  box-sizing: border-box;
-}
-
-html, body {
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: var(--font-base);
-  color: var(--color-heading);
-}
-
-/* ==========================================================================
-   Layout
-   ========================================================================== */
-.body-bg {
-  display: flex;
-  justify-content: center;
-  min-height: 100vh;
-  padding: 24px 0;
-}
-
-.transaction-container {
-  width: 400px;
-  max-width: 100%;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-}
-
-/* ==========================================================================
-   Header
-   ========================================================================== */
-.header {
-  display: flex;
-  justify-content: center;
-  padding: 0 20px;
-}
-
-.header__title {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 600;
-  color: var(--color-title);
-}
-
-/* ==========================================================================
-   Status section
-   ========================================================================== */
-.status-section {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 47px 20px 0;
-}
-
-.status-icon {
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  background-color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.status-icon svg {
-  width: 26px;
-  height: 26px;
-}
-
-.status-label {
-  margin: 12px 0 0;
-  font-size: 20px;
-  font-weight: 700;
-  color: #000000;
-}
-
-.status-date {
-  margin: 4px 0 0;
-  font-size: 13px;
-  font-weight: 400;
-  color: var(--color-muted);
-}
-
-.status-amount {
-  margin: 9px 0 0;
-  font-size: 28px;
-  font-weight: 700;
-  color: var(--color-heading);
-}
-
-
-/* ==========================================================================
-   Cards (detail & summary)
-   ========================================================================== */
-.detail-card,
-.summary-card {
-  background-color: var(--color-card-bg);
-  border: 2px solid var(--color-card-border);
-  border-radius: 12px;
-  padding: 17px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  font-size: 14px;
-}
-
-.detail-card {
-  margin-top: 86px;
-}
-
-.summary-card {
-  margin-top: 32px;
-}
-
-.row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.row--muted {
-  color: var(--color-label);
-}
-
-.row__label {
-  margin: 0;
-  font-weight: 400;
-  color: var(--color-label);
-}
-
-.row__label--lg {
-  font-size: 15px;
-}
-
-.row__value {
-  margin: 0;
-  font-weight: 700;
-  color: var(--color-heading);
-  text-align: right;
-}
-
-.row__value-muted {
-  margin: 0;
-  font-weight: 400;
-  color: var(--color-label);
-  text-align: right;
-}
-
-.row__value-accent {
-  margin: 0;
-  font-weight: 700;
-  font-size: 15px;
-  color: var(--color-success);
-  text-align: right;
-}
-
-.divider {
-  height: 1px;
-  background-color: var(--color-divider);
-  width: 100%;
-}
-
-/* ==========================================================================
-   Action button
-   ========================================================================== */
-.action-buttons-container {
-  margin-top: 34px;
-  justify-content: space-between;
-  display: flex;
-  align-items: center;
-}
-
-.btn-primary {
-  width: 150px;
-  height: 46px;
-  background-color: var(--color-success);
-  border: none;
-  border-radius: 8px;
-  color: var(--color-card-bg);
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.15s ease;
-}
-
-.btn-primary:hover {
-  background-color: #0f859c;
-}
-
-.btn-primary:active {
-  background-color: #0f859c;
-}
-
-
-/* ==========================================================================
-   Responsif
-   ========================================================================== */
-@media (max-width: 420px) {
-  .body-bg {
-    padding: 0;
-  }
-
-  .transaction-container {
-    width: 100%;
-    min-height: 100vh;
-  }
-}
-
-/* Sembunyikan tombol saat mode cetak */
+/* Saat dicetak hanya struk yang keluar. 2.5mm font = 1.5mm per karakter */
 @media print {
-  @page {
-    size: 58mm auto;
-    margin: 0;
-  }
-
-  html, body {
-    width: 58mm;
-    margin: 0;
-    padding: 0;
-  }
-
-  .body-bg {
-    width: 58mm;
-    margin: 0;
-    padding: 0;
-    background: none;
-  }
-
-  .transaction-container {
-    width: 100%;
-    box-shadow: none;
-    margin: 0;
-    padding: 8px;
-  }
-
-  .action-buttons-container {
-    display: none;
-  }
+  @page { margin: 0; }
+  body { background: #fff; }
+  .sidebar, .detail { display: none; }
+  .app, .content { display: block; min-height: 0; padding: 0; }
+  .paper { width: fit-content; max-width: none; overflow: visible; margin: 0 auto; padding: 3mm 0; box-shadow: none; font-size: 2.5mm; color: #000; }
 }

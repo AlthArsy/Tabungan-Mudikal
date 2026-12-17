@@ -61,8 +61,6 @@
     </div>
 
 
-    <script src="../../shared/js/form-utils.js"></script>
     <script src="/js/scriptts.js"></script>
-    <script src="/js/form-utils.js"></script>
 </body>
 </html>

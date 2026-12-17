@@ -1,6 +1,7 @@
 /* ==========================================================================
    Design tokens (diambil langsung dari file Figma)
    ========================================================================== */
+
 :root {
   --color-bg: #e6e6e6;
   --color-white: #ffffff;
@@ -20,11 +21,10 @@
   --font-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html, body {
+html,
+body {
   margin: 0;
   padding: 0;
 }
@@ -49,6 +49,7 @@ button {
 /* ==========================================================================
    Layout shell
    ========================================================================== */
+
 .app {
   display: flex;
   min-height: 100vh;
@@ -57,131 +58,6 @@ button {
 /* ==========================================================================
    Sidebar
    ========================================================================== */
-/* .sidebar {
-  width: var(--sidebar-width);
-  flex-shrink: 0;
-  background-color: var(--color-white);
-  box-shadow: 5px 4px 4.65px var(--color-sidebar-shadow);
-  display: flex;
-  flex-direction: column;
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  overflow-y: auto;
-}
-
-.sidebar-overlay {
-    display: block;
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.4);
-    backdrop-filter: blur(3px);
-    -webkit-backdrop-filter: blur(3px);
-    z-index: 30;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.25s ease;
-}
-
-.sidebar__header {
-  position: relative;
-  height: var(--header-height);
-  overflow: hidden;
-  flex-shrink: 0;
-}
-
-.sidebar__header-bg {
-  background-image: url(/img/Zee.png);
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.sidebar__user {
-  position: relative;
-  z-index: 1;
-  padding: 24px 0 0 22px;
-  color: var(--color-white);
-}
-
-.sidebar__user-name {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 400;
-  text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-  line-height: normal;
-}
-
-.sidebar__user-role {
-  margin: 4px 0 0;
-  font-size: 13px;
-  font-weight: 400;
-  line-height: normal;
-}
-
-.sidebar__label {
-  background-color: var(--color-divider-bg);
-  height: 34px;
-  display: flex;
-  align-items: center;
-  padding: 0 20px;
-  font-size: 12px;
-  font-weight: 500;
-  flex-shrink: 0;
-}
-
-.sidebar__nav {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  flex: 1 0 auto;
-}
-
-.sidebar__nav-link {
-  display: block;
-  height: 46px;
-  line-height: 46px;
-  padding: 0 22px;
-  font-size: 14px;
-  font-weight: 400;
-  color: var(--color-black);
-}
-
-.sidebar__nav-link:hover {
-  background-color: rgba(0, 0, 0, 0.03);
-}
-
-.sidebar__nav-link.is-active {
-  background-color: var(--color-nav-active-bg);
-  box-shadow: inset 0px -4px 4px rgba(0, 0, 0, 0.25),
-              inset 0px 4px 4px rgba(0, 0, 0, 0.25);
-  text-align: center;
-  padding: 0;
-}
-
-.sidebar__footer {
-  flex-shrink: 0;
-  height: var(--footer-height);
-  border-top: 1px solid var(--color-footer-border);
-  box-shadow: 0px -4px 4px rgba(0, 0, 0, 0.25);
-  background-color: var(--color-white);
-  padding: 14px 22px;
-  font-size: 12px;
-}
-
-.sidebar__footer p {
-  margin: 0 0 6px;
-  font-weight: 500;
-}
-
-.sidebar__footer p:last-child {
-  margin-bottom: 0;
-  font-weight: 400;
-} */
 
 .sidebar-overlay {
   position: fixed;
@@ -212,6 +88,7 @@ button {
     height: 100vh;
     overflow-y: auto;
 }
+
 .sidebar__header-bg {
   background-image: url(/img/Zee.png);
   background-size: cover;
@@ -223,12 +100,14 @@ button {
   height: 100%;
   z-index: 0;
 }
+
 .ns-sidebar-header {
   position: relative;
   height: var(--header-height);
   overflow: hidden;
   flex-shrink: 0;
 }
+
 .ns-sidebar-header .ns-name {
     position: relative;
     z-index: 1;
@@ -240,6 +119,7 @@ button {
     text-shadow: 0px 4px 4px rgba(0,0,0,0.25);
     display: block;
 }
+
 .ns-sidebar-header .ns-role {
     position: relative;
     z-index: 1;
@@ -249,10 +129,12 @@ button {
     font-weight: 400;
     display: block;
 }
+
 .ns-nav-body {
     flex: 1;
     padding: 24px 0;
 }
+
 .ns-section-title {
     padding: 0 24px 8px;
     font-size: 12px;
@@ -260,6 +142,7 @@ button {
     color: #8a92a6;
     letter-spacing: 0.3px;
 }
+
 .ns-menu-item {
     display: flex;
     align-items: center;
@@ -272,39 +155,44 @@ button {
     border-left: 4px solid transparent;
     transition: background 0.15s ease;
 }
+
 .ns-menu-item i {
     width: 18px;
     text-align: center;
     font-size: 16px;
 }
-.ns-menu-item:hover {
-    background: #f7f9fc;
-}
+
+.ns-menu-item:hover { background: #f7f9fc; }
+
 .ns-menu-item.is-active {
     background: #f0f4fc;
     border-left-color: #005eb5;
     color: #005eb5;
     font-weight: 600;
 }
+
 .ns-sidebar-footer {
     padding: 20px;
     border-top: 1px solid #e9ecf2;
 }
-.ns-sidebar-footer p {
-    margin: 0;
-}
+
+.ns-sidebar-footer p { margin: 0; }
+
 .ns-sidebar-footer .ns-copyright {
     font-size: 14px;
     font-weight: 500;
     color: #8a92a6;
 }
+
 .ns-sidebar-footer .ns-version {
     font-size: 12px;
     color: #b1b1b1;
 }
+
 /* ==========================================================================
    Main content
    ========================================================================== */
+
 .main {
   flex: 1;
   min-width: 0;
@@ -355,15 +243,7 @@ button {
   margin-left: auto;
 }
 
-.content {
-  padding: 30px 0;
-}
-
-.content__title {
-  margin: 0;
-  font-size: 32px;
-  font-weight: 600;
-}
+.content { padding: 30px 0; }
 
 .breadcrumb {
     background: #f3f1f1ff;
@@ -384,10 +264,8 @@ button {
    Mobile: sidebar jadi drawer off-canvas
    ========================================================================== */
 
-
 @media (max-width: 1024px) {
-
-    .ns-sidebar {
+  .ns-sidebar {
         position: fixed;
         inset: 0 auto 0 0;
         z-index: 40;
@@ -395,13 +273,11 @@ button {
         height: 100vh;
         transform: translateX(-100%);
         transition: transform 0.25s ease;
-    }
+  }
 
-    .ns-sidebar.is-open {
-        transform: translateX(0);
-    }
+  .ns-sidebar.is-open { transform: translateX(0); }
 
-    .sidebar-overlay {
+  .sidebar-overlay {
         position: fixed;
         inset: 0;
         background: rgba(0, 0, 0, 0.4);
@@ -411,22 +287,14 @@ button {
         opacity: 0;
         pointer-events: none;
         transition: opacity 0.25s ease;
-    }
+  }
 
-    .sidebar-overlay.is-visible {
+  .sidebar-overlay.is-visible {
         opacity: 1;
         pointer-events: auto;
-    }
+  }
 
-    .main {
-        padding: 12px;
-    }
+  .main { padding: 12px; }
 
-    .content__title {
-        font-size: 24px;
-    }
-
-    .topnav__title {
-        font-size: 13px;
-    }
+  .topnav__title { font-size: 13px; }
 }

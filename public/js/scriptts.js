@@ -1,8 +1,16 @@
-// Minimal Login Form
+// Tampilkan / sembunyikan password (dipanggil dari onclick="showHide()")
+function showHide() {
+    const pw = document.getElementById('password');
+    pw.type = pw.type === 'password' ? 'text' : 'password';
+}
+
+// Dropdown pencarian NIS. Hanya aktif di halaman yang punya #nis, #id_siswa dan #nisDropdown.
 (function () {
     const nisInput = document.getElementById('nis');
     const idSiswaInput = document.getElementById('id_siswa');
     const dropdown = document.getElementById('nisDropdown');
+    if (!nisInput || !idSiswaInput || !dropdown) return;
+
     let debounceTimer;
 
     nisInput.addEventListener('input', function () {
@@ -52,27 +60,3 @@
         }
     });
 })();
-
-class MinimalLoginForm extends FormUtils.LoginFormBase {
-    constructor() {
-        super({
-            validators: {
-                email: FormUtils.validateEmail,
-                password: (value) => {
-                    if (!value) return { isValid: false, message: 'Password is required' };
-                    if (value.length < 6) return { isValid: false, message: 'Password must be at least 6 characters' };
-                    return { isValid: true };
-                },
-            },
-        });
-    }
-}
-
-function showHide() {
-    var pw = document.getElementById("password");
-    pw.type = pw.type === "password" ? "text" : "password";
-}
-
-document.addEventListener('DOMContentLoaded', () => new MinimalLoginForm());
-
-

@@ -65,8 +65,6 @@ p.error-messages {
         </div>
     </div>
 
-    <script src="/js/form-utils.js"></script>
-    {{-- <script src="/js/script.js"></script> --}}
     <script>
         function showHide() {
             var passwordInput = document.getElementById("password");
@@ -77,7 +75,6 @@ p.error-messages {
             }
         }
     </script>
-    <script src="/js/form-utils.js"></script>
     <script src="/js/data.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 @endsection

@@ -54,7 +54,6 @@
             </form>
         </div>
     </div>
-    <script src="/js/form-utils.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="/js/data.js"></script>
 @endsection
