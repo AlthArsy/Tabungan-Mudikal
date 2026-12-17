@@ -43,7 +43,7 @@ Route::middleware('auth:admin,petugas')->group(function () {
     Route::post('/transaksi/input', [TransaksiController::class, 'push'])->name('transaksi.push');
     Route::get('/transaksi', [TransaksiController::class, 'transaksi'])->name('data.data_transaksi');
     // print Data Transaksi
-    Route::get('/transaksi/print/{kode_transaksi}/data', [TransaksiController::class, 'printData'])->name('riwayat.print.data');
+    Route::post('/transaksi/print/{kode_transaksi}/cetak', [TransaksiController::class, 'cetak'])->name('riwayat.print.cetak');
 });
 
 // Admin Main

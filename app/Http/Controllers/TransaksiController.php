@@ -13,6 +13,8 @@ use Illuminate\Support\Facades\Gate;
 
 class TransaksiController extends Controller
 {
+    // Printer struk USB yang tercolok di komputer server
+    private const PRINTER = '/dev/usb/lp0';
 
     private function efekSaldo(string $jenis, $nominal)
     {
@@ -188,7 +190,7 @@ class TransaksiController extends Controller
 
         return redirect()->route('data.data_transaksi')->with('success', 'Transaksi berhasil dihapus');
     }
-    public function printData($kode_transaksi)
+    public function cetak(Request $request, $kode_transaksi)
     {
         $transaksi = Transaksi::with('rekening.siswa')
             ->where('kode_transaksi', $kode_transaksi)
@@ -196,7 +198,54 @@ class TransaksiController extends Controller
 
         Gate::forUser($this->Sl())->authorize('view', $transaksi);
 
-        return response()->json($this->dataStruk($transaksi));
+        $cols = (int) $request->input('cols', 32);
+        $cols = in_array($cols, [24, 32, 42, 48], true) ? $cols : 32;
+
+        $printer = file_exists(self::PRINTER) ? @fopen(self::PRINTER, 'wb') : false;
+        if (!$printer) {
+            return response()->json(['message' => 'Printer tidak bisa dibuka. Cek daya, kabel USB, dan izin grup lp.'], 500);
+        }
+
+        $struk = $this->susunEscPos($this->dataStruk($transaksi), $cols);
+        $terkirim = fwrite($printer, $struk);
+        fclose($printer);
+
+        if ($terkirim !== strlen($struk)) {
+            return response()->json(['message' => 'Struk gagal terkirim ke printer.'], 500);
+        }
+
+        return response()->json(['message' => 'Struk sudah dikirim ke printer.']);
+    }
+
+    private function susunEscPos(array $d, int $cols): string
+    {
+        $bersih = fn ($s) => \Illuminate\Support\Str::ascii((string) $s);
+        $bungkus = fn ($s) => explode("\n", wordwrap($bersih($s), $cols, "\n", true));
+        $rupiah = fn ($n) => 'Rp ' . number_format($n, 0, ',', '.');
+        // ESC a = rata (0 kiri, 1 tengah), ESC E = tebal
+        $tulis = fn (array $teks, int $rata = 0, int $tebal = 0) =>
+            "\x1ba" . chr($rata) . "\x1bE" . chr($tebal) . implode("\n", $teks) . "\n";
+        $baris = function (string $label, $nilai, int $tebal = 0) use ($cols, $bersih, $bungkus, $tulis) {
+            $nilai = $bersih($nilai);
+            $teks = strlen($label) + strlen($nilai) < $cols
+                ? [$label . str_pad($nilai, $cols - strlen($label), ' ', STR_PAD_LEFT)]
+                : [$label, ...array_map(fn ($x) => str_pad($x, $cols, ' ', STR_PAD_LEFT), $bungkus($nilai))];
+
+            return $tulis($teks, 0, $tebal);
+        };
+        $garis = $tulis([str_repeat('-', $cols)]);
+
+        return "\x1b@"
+            . $tulis($bungkus($d['instansi']), 1, 1)
+            . $tulis(['BUKTI TRANSAKSI'], 1)
+            . $garis
+            . $baris('Tanggal', $d['tanggal']) . $baris('Kode', $d['kode'])
+            . $baris('Nama', $d['nama']) . $baris('NIS', $d['nis']) . $baris('Jenis', $d['jenis'])
+            . $garis
+            . $baris('Nominal', $rupiah($d['nominal']), 1) . $baris('Saldo', $rupiah($d['saldo']))
+            . $garis
+            . $tulis(['Terima kasih'], 1)
+            . "\x1bd\x04";
     }
 
     private function dataStruk(Transaksi $transaksi): array

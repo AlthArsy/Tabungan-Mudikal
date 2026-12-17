@@ -6,7 +6,7 @@
 <title>Detail Transaksi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="{{ asset('css/detail-transaksi.css') }}?v=2" />
+<link rel="stylesheet" href="{{ asset('css/detail-transaksi.css') }}?v=3" />
 </head>
 <body>
 @php $staf = Auth::guard('admin')->check() || Auth::guard('petugas')->check(); @endphp
@@ -17,9 +17,7 @@
     @if ($staf)
       <section class="group">
         <h2>Printer struk</h2>
-        <p class="status" id="printerStatus" role="status">Belum terhubung. Cetak Bukti akan membuka dialog cetak browser.</p>
-        <button type="button" class="btn" id="btnBle">Hubungkan Bluetooth</button>
-        <button type="button" class="btn" id="btnSerial">Hubungkan USB</button>
+        <p class="status" id="printerStatus" role="status">Printer USB di komputer server. Klik Cetak Bukti.</p>
       </section>
       <section class="group">
         <h2><label for="selCols">Ukuran kertas</label></h2>
@@ -41,7 +39,7 @@
   <main class="content">
     <section class="detail">
       <div class="detail__atas">
-        <div class="cek">✓</div>
+        <div class="cek"></div>
         <p class="detail__label">Berhasil</p>
         <p class="detail__jumlah">Rp {{ number_format($transaksi->nominal, 0, ',', '.') }}</p>
         <p class="detail__tanggal">{{ $transaksi->created_at->format('d-m-Y H:i') }}</p>
@@ -58,11 +56,12 @@
     <div class="paper"><div id="struk"></div></div>
   </main>
 </div>
-<script src="{{ asset('js/thermal_print.js') }}?v=2"></script>
+<script src="{{ asset('js/thermal_print.js') }}?v=3"></script>
 <script>
   ThermalPrint.init({
     data: @json($struk),
-    dataUrl: @json($staf ? route('riwayat.print.data', $transaksi->kode_transaksi) : null),
+    cetakUrl: @json($staf ? route('riwayat.print.cetak', $transaksi->kode_transaksi) : null),
+    token: @json(csrf_token()),
   });
 </script>
 </body>
